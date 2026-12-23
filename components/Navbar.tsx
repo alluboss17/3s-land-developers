@@ -17,26 +17,26 @@ const navigation = [
 ];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-
   const { language, toggleLanguage } = useLanguage();
 
   const pathname = usePathname();
+
+  // The menu is open for the page it was opened on, so it closes by itself
+  // whenever the route changes.
+  const [openPathname, setOpenPathname] = useState<string | null>(null);
+  const isOpen = openPathname === pathname;
+  const closeMenu = () => setOpenPathname(null);
 
   const reduceMotion = useReducedMotion() ?? false;
 
   const t = translations[language].nav;
 
   useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     if (!isOpen) return;
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setIsOpen(false);
+        setOpenPathname(null);
       }
     };
 
@@ -127,9 +127,7 @@ export default function Navbar() {
           ========================================== */}
           <button
             type="button"
-            onClick={() =>
-              setIsOpen((open) => !open)
-            }
+            onClick={() => setOpenPathname(isOpen ? null : pathname)}
             aria-label={
               isOpen
                 ? 'Close navigation menu'
@@ -213,11 +211,7 @@ export default function Navbar() {
                     >
                       <Link
                         href={item.href}
-                        onClick={() =>
-                          setIsOpen(
-                            false
-                          )
-                        }
+                        onClick={closeMenu}
                         aria-current={
                           active
                             ? 'page'

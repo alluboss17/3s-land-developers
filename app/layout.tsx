@@ -5,6 +5,12 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { LanguageProvider } from '@/context/LanguageContext';
+import {
+  CONTACT_EMAIL,
+  PRIMARY_PHONE,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -18,14 +24,30 @@ const geistMono = Geist_Mono({
   display: 'swap',
 });
 
-const siteUrl = 'https://www.3slanddevelopers.com';
+const siteUrl = SITE_URL;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: SITE_NAME,
+  url: SITE_URL,
+  image: `${SITE_URL}/images/wide.jpg`,
+  description:
+    'Developer of Abakash Lake View Society, a plot development in Keraniganj, Dhaka.',
+  email: CONTACT_EMAIL,
+  telephone: PRIMARY_PHONE.tel,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Ati Bazar, Keraniganj Model',
+    addressLocality: 'Dhaka',
+    postalCode: '1312',
+    addressCountry: 'BD',
+  },
+  areaServed: 'Keraniganj, Dhaka',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  alternates: {
-  canonical: '/',
-},
-
   title: {
     default: '3S Land Developers | Abakash Lake View Society',
     template: '%s | 3S Land Developers',
@@ -34,7 +56,7 @@ export const metadata: Metadata = {
   description:
     'Discover Abakash Lake View Society by 3S Land Developers. Explore the development, inquire about plot options, and arrange a site visit in Keraniganj, Dhaka.',
 
-  applicationName: '3S Land Developers',
+  applicationName: SITE_NAME,
 
   openGraph: {
     type: 'website',
@@ -78,6 +100,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-950 text-slate-200`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+          }}
+        />
         <LanguageProvider>
           <Navbar />
           {children}

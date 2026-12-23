@@ -194,7 +194,7 @@ export default function Gallery() {
         image: '/images/road-3.jpg',
       },
     ],
-    [language, t, isBn]
+    [t, isBn]
   );
 
   const filteredItems = useMemo(

@@ -12,24 +12,7 @@ import {
 
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/lib/translations';
-
-const phoneNumbers = [
-  {
-    display: '+880 1835-105772',
-    raw: '+8801835105772',
-    whatsapp: true,
-  },
-  {
-    display: '+880 1923-418234',
-    raw: '+8801923418234',
-    whatsapp: false,
-  },
-  {
-    display: '+880 1832-111333',
-    raw: '+8801832111333',
-    whatsapp: true,
-  },
-];
+import { CONTACT_EMAIL, PHONE_NUMBERS, whatsappUrl } from '@/lib/site';
 
 export default function Footer() {
   const { language } = useLanguage();
@@ -160,13 +143,13 @@ export default function Footer() {
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
 
               <div className="space-y-2">
-                {phoneNumbers.map((phone) => (
+                {PHONE_NUMBERS.map((phone) => (
                   <div
-                    key={phone.raw}
+                    key={phone.tel}
                     className="flex flex-wrap items-center gap-x-2 gap-y-1"
                   >
                     <a
-                      href={`tel:${phone.raw}`}
+                      href={`tel:${phone.tel}`}
                       className="transition-colors hover:text-white"
                     >
                       {phone.display}
@@ -174,10 +157,7 @@ export default function Footer() {
 
                     {phone.whatsapp && (
                       <a
-                        href={`https://wa.me/${phone.raw.replace(
-                          '+',
-                          ''
-                        )}`}
+                        href={whatsappUrl(undefined, phone)}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${phone.display} WhatsApp`}
@@ -196,7 +176,7 @@ export default function Footer() {
               <Mail className="h-4 w-4 shrink-0 text-emerald-400" />
 
               <a
-                href="mailto:info@3slanddevelopers.com"
+                href={`mailto:${CONTACT_EMAIL}`}
                 className="break-all transition-colors hover:text-white"
               >
                 info@3slanddevelopers.com

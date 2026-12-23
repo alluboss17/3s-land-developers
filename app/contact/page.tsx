@@ -10,19 +10,16 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/lib/translations';
-
-const phoneNumbers = [
-  { label: '+880 1835-105772', tel: '+8801835105772', whatsapp: true },
-  { label: '+880 1923-418234', tel: '+8801923418234', whatsapp: false },
-  { label: '+880 1832-111333', tel: '+8801832111333', whatsapp: true },
-];
-
-const officeAddress =
-  'Ati Bazar, Keraniganj Model, Dhaka-1312, Bangladesh';
+import {
+  CONTACT_EMAIL,
+  OFFICE_ADDRESS,
+  PHONE_NUMBERS,
+  whatsappUrl,
+} from '@/lib/site';
 
 const directionsUrl =
   'https://www.google.com/maps/search/?api=1&query=' +
-  encodeURIComponent(officeAddress);
+  encodeURIComponent(OFFICE_ADDRESS);
 
 export default function Contact() {
   const { language } = useLanguage();
@@ -33,9 +30,6 @@ export default function Contact() {
   const whatsappMessage = isBn
     ? 'হ্যালো ৩এস ল্যান্ড ডেভেলপারস, আমি অবকাশ লেক ভিউ সোসাইটি সম্পর্কে বিস্তারিত জানতে আগ্রহী।'
     : 'Hello 3S Land Developers, I would like to learn more about Abakash Lake View Society.';
-
-  const whatsappUrl = (phone: string) =>
-    `https://wa.me/${phone.replace('+', '')}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <main className="min-h-screen bg-white text-slate-900 selection:bg-emerald-900 selection:text-white">
@@ -95,7 +89,7 @@ export default function Contact() {
                   </h3>
 
                   <div className="mt-3 space-y-3">
-                    {phoneNumbers.map((phone) => (
+                    {PHONE_NUMBERS.map((phone) => (
                       <div
                         key={phone.tel}
                         className="flex flex-wrap items-center gap-x-3 gap-y-2"
@@ -104,12 +98,12 @@ export default function Contact() {
                           href={`tel:${phone.tel}`}
                           className="text-base font-medium text-slate-950 transition-colors hover:text-emerald-800 sm:text-lg"
                         >
-                          {phone.label}
+                          {phone.display}
                         </a>
 
                         {phone.whatsapp && (
                           <a
-                            href={whatsappUrl(phone.tel)}
+                            href={whatsappUrl(whatsappMessage, phone)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex min-h-9 items-center gap-1.5 border border-emerald-800/20 px-2.5 text-[10px] font-bold uppercase tracking-wide text-emerald-900 transition-colors hover:bg-emerald-50"
@@ -165,7 +159,7 @@ export default function Contact() {
                   </h3>
 
                   <a
-                    href="mailto:info@3slanddevelopers.com"
+                    href={`mailto:${CONTACT_EMAIL}`}
                     className="mt-3 inline-block break-all text-base text-slate-950 transition-colors hover:text-emerald-800"
                   >
                     info@3slanddevelopers.com
