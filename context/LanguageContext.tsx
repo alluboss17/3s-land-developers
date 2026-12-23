@@ -28,6 +28,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       const savedLanguage = window.localStorage.getItem('3s-language');
 
       if (savedLanguage === 'en' || savedLanguage === 'bn') {
+        // Reading the saved choice after hydration keeps server and client
+        // markup identical; this runs once on mount.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setLanguage(savedLanguage);
       }
     } catch {

@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 3S Land Developers
 
-## Getting Started
+Marketing website for **3S Land Developers** and its Abakash Lake View Society
+plot development in Keraniganj, Dhaka. The site is bilingual (English and
+Bengali) and routes plot enquiries to the sales team on WhatsApp.
 
-First, run the development server:
+Live site: <https://www.3slanddevelopers.com>
+
+## Stack
+
+- [Next.js](https://nextjs.org) 16 (App Router) and React 19
+- TypeScript (strict)
+- Tailwind CSS 4
+- Framer Motion and Lucide icons
+
+## Getting started
+
+Requires Node.js 20.9 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command             | What it does                          |
+| ------------------- | ------------------------------------- |
+| `npm run dev`       | Start the development server          |
+| `npm run lint`      | Run ESLint                            |
+| `npm run typecheck` | Type-check without emitting files     |
+| `npm run build`     | Create the production build           |
+| `npm run start`     | Serve the production build locally    |
 
-## Learn More
+Run `npm run lint && npm run typecheck && npm run build` before pushing.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/                 Routes: home, about, projects, gallery, contact, sitemap, robots
+components/          Shared UI (Navbar, Footer, Hero search)
+components/home/     Sections and copy for the home page
+context/             Language (English / Bengali) provider
+lib/site.ts          Business details: phone numbers, email, address, WhatsApp links
+lib/translations.ts  Shared English and Bengali strings
+public/images/       Site photography
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Editing common details
 
-## Deploy on Vercel
+- **Phone numbers, email, address, WhatsApp links:** edit `lib/site.ts`. Every
+  page, the footer and the structured data read from this one file.
+- **Shared wording:** `lib/translations.ts`. Home page wording lives in
+  `components/home/copy.ts`.
+- **Estimator range and down-payment rate:** `components/home/constants.ts`.
+  The figures are an indicative range supplied by the client, not a quotation.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The site is hosted on [Vercel](https://vercel.com). Run the checks above locally
+before pushing, and review the Vercel preview before promoting changes.

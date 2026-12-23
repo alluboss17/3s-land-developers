@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
-  ShieldCheck,
   Clock3,
   Trees,
   FileCheck2,
