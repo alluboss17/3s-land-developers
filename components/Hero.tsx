@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { translations } from '@/lib/translations';
+import { whatsappUrl } from '@/lib/site';
 
 interface HeroSearchProps {
   lang: 'en' | 'bn';
@@ -24,7 +25,7 @@ export default function HeroSearch({ lang }: HeroSearchProps) {
       : `Hello 3S Land Developers, I would like to ask about plots at Abakash Lake View Society. Plot size: ${plotSize || 'Any size'}. Plot type: ${plotType || 'Any type'}.`;
 
     window.open(
-      `https://wa.me/8801835105772?text=${encodeURIComponent(message)}`,
+      whatsappUrl(message),
       '_blank',
       'noopener,noreferrer'
     );

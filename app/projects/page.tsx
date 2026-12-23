@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/lib/translations';
+import { whatsappUrl } from '@/lib/site';
 
 export default function Projects() {
   const { language } = useLanguage();
@@ -58,11 +59,11 @@ export default function Projects() {
     },
   ];
 
-  const whatsappUrl = `https://wa.me/8801835105772?text=${encodeURIComponent(
+  const whatsappLink = whatsappUrl(
     isBn
       ? 'হ্যালো ৩এস ল্যান্ড ডেভেলপারস, আমি অবকাশ লেক ভিউ সোসাইটির প্লট ও বর্তমান প্রাপ্যতা সম্পর্কে জানতে চাই।'
       : 'Hello 3S Land Developers, I would like information about plots and current availability at Abakash Lake View Society.'
-  )}`;
+  );
 
   return (
     <main className="min-h-screen bg-white text-slate-900 selection:bg-emerald-900 selection:text-white">
@@ -164,7 +165,7 @@ export default function Projects() {
 
                 <div className="mt-auto flex flex-col gap-3 sm:flex-row">
                   <a
-                    href={whatsappUrl}
+                    href={whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 bg-emerald-800 px-5 py-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-emerald-700 sm:tracking-[0.14em]"
